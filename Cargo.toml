@@ -1,0 +1,28 @@
+[package]
+name = "httpprio"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "RFC 9218 Extensible Prioritization Scheme for HTTP (Priority header): zero-dependency Structured Field parser, serializer, signal merger, stream scheduler and optional Tower/Axum middleware"
+license = "MIT"
+repository = "https://github.com/yilmazmurad/httpprio"
+readme = "README.md"
+keywords = ["http", "priority", "rfc9218", "http3", "tower"]
+categories = ["web-programming::http-server", "web-programming::http-client", "network-programming"]
+
+[features]
+default = []
+tower = ["dep:http", "dep:tower-layer", "dep:tower-service"]
+
+[dependencies]
+http = { version = "1", optional = true }
+tower-layer = { version = "0.3", optional = true }
+tower-service = { version = "0.3", optional = true }
+
+[dev-dependencies]
+http = "1"
+tower-layer = "0.3"
+tower-service = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
